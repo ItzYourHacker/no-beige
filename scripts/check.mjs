@@ -34,6 +34,8 @@ for (const file of fs.readdirSync(path.join(root, 'effects')).filter((name) => n
 // The plugin directory takes Markdown, JSON, a license and images only, and the code pages must match effects/.
 for (const entry of fs.readdirSync(path.join(root, 'plugin'), { recursive: true, withFileTypes: true })) {
   if (entry.isFile() && !/\.(md|json|png)$|^LICENSE$/.test(entry.name)) problems.push(`plugin: ${entry.name} is not allowed in the directory`)
+  // The directory refuses a plugin with an icon when its text names an image file.
+  if (/\.md$/.test(entry.name) && /\.(png|jpe?g|gif|webp|ico|svg|avif|woff2?)\b/i.test(fs.readFileSync(path.join(entry.parentPath, entry.name), 'utf8'))) problems.push(`plugin: ${entry.name} names an image or font file`)
 }
 for (const { file, text: page } of pages) {
   const name = path.relative(root, file).replaceAll('\\', '/')
@@ -43,7 +45,7 @@ for (const { file, text: page } of pages) {
 const docs = ['README.md', `${skill}/SKILL.md`, `${skill}/references/design.md`, `${skill}/references/libraries.md`]
 for (const file of docs) {
   for (const [, link] of read(file).matchAll(/(?:\]\(|src="|srcset=")([^)#"\s]+)/g)) {
-    if (!/^[a-z]+:/.test(link) && link !== 'still.webp' && !fs.existsSync(path.join(root, path.dirname(file), link))) problems.push(`${file}: broken link ${link}`)
+    if (!/^[a-z]+:/.test(link) && !fs.existsSync(path.join(root, path.dirname(file), link))) problems.push(`${file}: broken link ${link}`)
   }
 }
 

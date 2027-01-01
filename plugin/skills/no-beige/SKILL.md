@@ -82,7 +82,7 @@ const stop = scene(document.querySelector("#hero-scene"), () =>
 
 ```html
 <section data-fx-area>                      <!-- receives pointer and scroll -->
-  <div id="hero-scene" class="fx-scene"><img src="still.webp" alt=""></div>
+  <div id="hero-scene" class="fx-scene"><!-- the still picture goes here --></div>
   <h1>Real text, above the canvas</h1>
 </section>
 ```
