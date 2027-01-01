@@ -149,7 +149,7 @@ Each of these is fine when the brand or the content asks for it. Together, or by
 - A centred hero, a pill badge above it, two buttons, then three equal cards with icons.
 - A small capital label above every heading, and 01 / 02 / 03 on things that have no order.
 - Every box with the same radius, border and shadow. A coloured bar on the left edge of a card.
-- Gradient text, a floating pill menu, a marquee of words, a fake terminal or browser window.
+- Gradient text, a floating pill menu, a marquee of words, a fake code or browser window.
 - Everything fading up on scroll.
 - Round numbers nobody can check, and quotes from people who don't exist.
 

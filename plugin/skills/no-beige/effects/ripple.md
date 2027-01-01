@@ -9,12 +9,13 @@ import { area, context, finePointer, FULL, media, program } from "./gl.js";
 
 const RINGS = 10;
 const WATER = `#version 300 es
+#define RINGS 10
 precision highp float;
 in vec2 v; out vec4 o;
-uniform sampler2D img; uniform vec3 ring[${RINGS}]; uniform vec2 cover; uniform float aspect, grey;
+uniform sampler2D img; uniform vec3 ring[RINGS]; uniform vec2 cover; uniform float aspect, grey;
 void main() {
   vec2 bend = vec2(0.); float colour = 0.;
-  for (int i = 0; i < ${RINGS}; i++) {
+  for (int i = 0; i < RINGS; i++) {
     float age = ring[i].z;
     if (age > 2.2) continue;
     vec2 d = (v - ring[i].xy) * vec2(aspect, 1.);

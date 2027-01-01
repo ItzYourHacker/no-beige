@@ -1,6 +1,6 @@
 # React, Motion, GSAP and Lenis
 
-Check the installed version in `package.json` first. These examples were run with the versions named in each heading.
+Check which version the project uses first. These examples were run with the versions named in each heading.
 
 - [React and Next.js wrapper](#react-and-nextjs-wrapper)
 - [Motion](#motion)
@@ -89,7 +89,7 @@ return <div ref={ref}><motion.img style={{ y: still ? 0 : y }} /></div>;
 
 `MotionConfig` does not stop scroll-linked values, so check `useReducedMotion` there.
 
-`initial={{ opacity: 0 }}` is also in the server's HTML: without JavaScript that content stays invisible. Use it for things that open later, not for headings or text.
+`initial={{ opacity: 0 }}` is also in the first HTML: without JavaScript that content stays invisible. Use it for things that open later, not for headings or text.
 
 ## GSAP
 
@@ -112,7 +112,7 @@ useGSAP(
           trigger: section.current,
           pin: true,
           scrub: 1,
-          end: () => `+=${distance()}`,
+          end: () => "+=" + distance(),
           invalidateOnRefresh: true,
         },
       });

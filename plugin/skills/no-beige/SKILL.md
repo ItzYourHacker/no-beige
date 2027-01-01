@@ -28,7 +28,7 @@ If they gave a link, picture or site they like, open it and match what makes it 
 
 ## 2. Look first
 
-- Read the page, its styles, its framework and what is installed. Open it in a browser if a tool is ready.
+- Read the page, its styles, its framework and the libraries it already has. Open it in a browser if a tool is ready.
 - Run the code block from [effects/measure.md](effects/measure.md) in the page through the browser tool, at 375 px and at desktop width. It returns sideways scroll, low contrast, tiny text, long lines, small targets and hidden text. Keep the result for the end.
 - Keep what works: the words, links, routes, form fields, the logo and the brand colours. Changing a brand colour or a claim needs the user's yes.
 - Write one sentence before you start, and hold to it: **who it is for, what they must do, and the one thing they should remember.** Example: "Weekend paddlers, who should email to order, and remember that each boat is made from visible strips of cedar."
@@ -98,7 +98,7 @@ For React, Next.js, Motion, GSAP or Lenis, read [references/libraries.md](refere
 - One library per element, one scroll driver per page. Never block the wheel, hide the cursor, or add a loading screen for an effect.
 - Motion that runs by itself for over five seconds beside text needs a pause button, unless it is faint background.
 - `position: sticky` breaks inside `overflow: hidden`. Use `overflow: clip`.
-- Modules and WebGL pictures need a server and the same origin. They fail on `file://`.
+- Modules and WebGL pictures need http and the same origin. They fail when the page is opened as a file.
 - No invented numbers, customers, quotes, awards or prices. No placeholder pictures from a random image site. Missing picture: design without it and say which one would help.
 - Fonts and pictures must be licensed for the site. Name where new ones came from.
 

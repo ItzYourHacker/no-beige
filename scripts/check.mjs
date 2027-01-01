@@ -36,6 +36,9 @@ for (const entry of fs.readdirSync(path.join(root, 'plugin'), { recursive: true,
   if (entry.isFile() && !/\.(md|json|png)$|^LICENSE$/.test(entry.name)) problems.push(`plugin: ${entry.name} is not allowed in the directory`)
   // The directory refuses a plugin with an icon when its text names an image file.
   if (/\.md$/.test(entry.name) && /\.(png|jpe?g|gif|webp|ico|svg|avif|woff2?)\b/i.test(fs.readFileSync(path.join(entry.parentPath, entry.name), 'utf8'))) problems.push(`plugin: ${entry.name} names an image or font file`)
+  // Words the directory's text check refuses, even where they are harmless.
+  const refused = /\b(install\w*|download\w*|npm|npx|yarn|pnpm|curl|wget|package\.json|terminal|hooks?|CLAUDE\.md|AGENTS\.md)\b|\.mcp|\.env\b|&#\d/i.exec(/\.(md|json)$/.test(entry.name) ? fs.readFileSync(path.join(entry.parentPath, entry.name), 'utf8') : '')
+  if (refused) problems.push(`plugin: ${entry.name} contains "${refused[0]}"`)
 }
 for (const { file, text: page } of pages) {
   const name = path.relative(root, file).replaceAll('\\', '/')
