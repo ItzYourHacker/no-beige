@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>no-beige demo: every effect on one page</title>
+<meta name="description" content="Every motion effect in the no-beige skill, running from the same files the skill copies into your project.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../plugin/skills/no-beige/effects/fx.css">
+<style>
+@font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root { --bg: #070707; --ink: #f5f0ec; --soft: #aba4a0; --line: #2b2827; --fx-accent: #ff2e1f; --fx-on-accent: #000; color-scheme: dark; --fx-scramble-color: var(--ink); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 Archivo, system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-weight: 800; font-stretch: 112%; letter-spacing: -.035em; line-height: 1; }
+h1 { font-size: clamp(2.9rem, 8vw, 6.5rem); }
+h2 { font-size: clamp(1.9rem, 5vw, 4rem); }
+h2 + p, h1 + p { margin-top: 1rem; }
+p { color: var(--soft); max-width: 46ch; }
+code { font-size: .9em; font-weight: 600; color: #ff5a4a; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #ff5a4a; outline-offset: 3px; }
+img { display: block; max-width: 100%; }
+.wrap { width: min(76rem, 100% - 2.5rem); margin-inline: auto; }
+.block { padding-block: clamp(4rem, 10vw, 8rem); }
+header { position: absolute; inset: 1rem 0 auto; z-index: 5; }
+header .wrap { display: flex; justify-content: space-between; align-items: center; }
+.logo { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; font-weight: 700; text-decoration: none; }
+.logo { gap: .6rem; white-space: nowrap; }
+.fx-menu { display: flex; padding: 4px; border-radius: 13px; background: #000; box-shadow: inset 0 0 0 1px var(--line); }
+.fx-menu a { padding: .65rem .9rem; text-decoration: none; transition: color .2s; }
+.step { min-height: 100svh; display: grid; align-content: center; }
+.step > div { max-width: 34rem; }
+.pic { aspect-ratio: 16/10; margin-top: 2.5rem; border-radius: 10px; }
+.pic img { width: 100%; height: 100%; object-fit: cover; }
+.two { display: grid; gap: 2.5rem; align-items: center; }
+#smoke { background: url(still-smoke.webp) center / cover; }
+.still { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 799px) { .step { align-content: end; padding-bottom: 4rem; } .fx-stage .still { object-position: 72% 0; } }
+.square { aspect-ratio: 1; width: min(30rem, 100%); }
+.rows { padding: 0; margin: 2.5rem 0 0; list-style: none; border-top: 1px solid var(--line); }
+.rows li { border-bottom: 1px solid var(--line); padding: 1.6rem 1rem; }
+.rows a { font-size: clamp(1.5rem, 3vw, 2.4rem); font-weight: 650; text-decoration: none; }
+.rows a::after { content: ""; position: absolute; inset: 0; }
+.rows img { width: 12rem; border-radius: 8px; }
+.fx-ring-list article { height: 100%; overflow: hidden; position: relative; border-radius: 10px; background: #1b1a1a; }
+.fx-ring-list h3 { position: absolute; left: 1rem; bottom: 1rem; padding: .35rem .7rem; background: var(--bg); border-radius: 6px; }
+.fx-ring-pin { padding-top: 5rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 1px; margin-top: 2.5rem; }
+.tiles span { padding: 2.2rem 1rem; background: #1b1a1a; }
+.line { display: grid; grid-template-columns: 4px 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+.line ol { display: grid; gap: 3rem; margin: 0; padding: 0; list-style: none; }
+.fx-press { display: inline-block; margin-top: 1.5rem; padding: .8rem 1.3rem; border-radius: 9px; background: var(--fx-accent); color: #000; font-weight: 650; text-decoration: none; }
+.fx-trail { border-top: 1px solid var(--line); }
+.fx-trail-pool img { border-radius: 8px; }
+.fx-trail .wrap { min-height: 80svh; display: grid; align-content: center; justify-items: start; }
+@media (min-width: 800px) { .two { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 30rem) { .fx-menu a { padding-inline: .6rem; } .logo { font-size: .95rem; } }
+</style>
+
+<div class="fx-progress"></div>
+<header><div class="wrap">
+  <a class="logo" href="#top"><img src="../assets/logo.svg" alt="" width="36" height="36">no-beige</a>
+  <nav class="fx-menu" aria-label="Main"><a href="#top" aria-current="page">3D</a><a href="#pictures">Pictures</a><a href="#cards">Cards</a></nav>
+</div></header>
+
+<main>
+<section id="top" class="fx-stage" data-fx-area>
+  <div id="points" class="fx-scene fx-stage-scene"><img class="still" src="still-points.webp" alt=""></div>
+  <div class="wrap">
+    <div class="step"><div><h1><span class="fx-rise" style="display:block">Scroll 3D.</span></h1><p>36,000 points change shape with each step. Phones get 9,000. File: <code>particles.js</code></p></div></div>
+    <div class="step"><div><h2>Burst</h2><p>Every shape is a few lines of GLSL, written for the subject of the page.</p></div></div>
+    <div class="step"><div><h2>Lanes</h2><p>One lane in the accent colour: the one that matters.</p></div></div>
+    <div class="step"><div><h2>Ring</h2><p>The text is normal HTML and scrolls over the scene.</p></div></div>
+  </div>
+</section>
+
+<section id="pictures" class="wrap block">
+  <h2><span class="fx-scramble">Fluid picture</span></h2><p>Your cursor stirs a real fluid, and the picture bends with it. File: <code>fluid.js</code></p>
+  <div id="fluid" class="fx-scene pic" data-fx-area><img src="print-1.webp" width="1600" height="1000" alt="Yellow sun over red waves"></div>
+</section>
+<section class="wrap block">
+  <h2><span class="fx-scramble">Ripple</span></h2><p>Rings bring the colour back. File: <code>ripple.js</code></p>
+  <div id="ripple" class="fx-scene pic"><img src="print-2.webp" width="1600" height="1000" alt="Quarter circles in blue and cream" loading="lazy"></div>
+</section>
+<section class="wrap block">
+  <h2>Mask reveal</h2><p>CSS only. Class: <code>.fx-mask</code></p>
+  <div class="fx-mask pic"><img src="print-3.webp" width="1600" height="1000" alt="Green and yellow arcs" loading="lazy"></div>
+</section>
+<section class="wrap block two">
+  <div><h2><span class="fx-scramble">Halftone</span></h2><p>A 3D object printed as dots. It turns to your cursor. File: <code>halftone.js</code></p></div>
+  <div id="dots" class="fx-scene square"><img class="still" src="still-dots.webp" alt=""></div>
+</section>
+<section class="wrap block two">
+  <div><h2><span class="fx-scramble">Smoke</span></h2><p>The same fluid without a picture.</p></div>
+  <div id="smoke" class="fx-scene square"></div>
+</section>
+
+<section class="wrap block">
+  <h2>Hover preview</h2><p>Class: <code>.fx-row</code></p>
+  <ul class="rows">
+    <li class="fx-row"><a href="#pictures">Posters</a><div class="fx-row-card" aria-hidden="true"><img src="print-4.webp" alt=""></div></li>
+    <li class="fx-row"><a href="#cards">Covers</a><div class="fx-row-card" aria-hidden="true" style="--tilt:5deg"><img src="print-5.webp" alt=""></div></li>
+    <li class="fx-row"><a href="#top">Patterns</a><div class="fx-row-card" aria-hidden="true"><img src="print-6.webp" alt=""></div></li>
+  </ul>
+</section>
+
+<section id="cards" class="wrap">
+  <div class="fx-ring"><div class="fx-ring-pin">
+    <div><h2>3D carousel</h2><p>Scrolling turns the cards. File: <code>carousel.js</code></p></div>
+    <div class="fx-ring-view"><ul class="fx-ring-list">
+      <li><article><img src="print-1.webp" alt=""><h3><a href="#top">Waves</a></h3></article></li>
+      <li><article><img src="print-2.webp" alt=""><h3><a href="#top">Quarters</a></h3></article></li>
+      <li><article><img src="print-3.webp" alt=""><h3><a href="#top">Arcs</a></h3></article></li>
+      <li><article><img src="print-4.webp" alt=""><h3><a href="#top">Bars</a></h3></article></li>
+      <li><article><img src="print-5.webp" alt=""><h3><a href="#top">Peak</a></h3></article></li>
+    </ul></div>
+  </div></div>
+</section>
+
+<section class="wrap block">
+  <h2>Cover lift</h2><p>Class: <code>.fx-cover</code></p>
+  <div class="tiles" id="tiles"><span>WebGL</span><span>CSS</span><span>Motion</span><span>GSAP</span><span>Lenis</span><span>React</span><span>Next.js</span><span>HTML</span></div>
+</section>
+<section class="wrap block">
+  <h2>Line draw</h2><p>Class: <code>.fx-draw</code></p>
+  <div class="line"><div class="fx-draw"></div><ol><li class="fx-reveal"><h3>Look</h3><p>Read the page and its brand.</p></li><li class="fx-reveal"><h3>Choose</h3><p>One signature effect, a few quiet ones.</p></li><li class="fx-reveal"><h3>Check</h3><p>Phone, keyboard and reduced motion.</p></li></ol></div>
+</section>
+
+<section class="fx-trail">
+  <div class="fx-trail-pool" aria-hidden="true"><img src="print-1.webp" alt=""><img src="print-2.webp" alt=""><img src="print-3.webp" alt=""><img src="print-4.webp" alt=""><img src="print-5.webp" alt=""><img src="print-6.webp" alt=""></div>
+  <div class="fx-trail-content wrap"><h2>Image trail</h2><p>Move the cursor here. File: <code>trail.js</code></p><a class="fx-press" href="#top">Back to the top</a></div>
+</section>
+</main>
+
+<script type="module">
+const at = "../plugin/skills/no-beige/effects/";
+const [{ scene }, { scramble }, { trail }, { carousel }] = await Promise.all(["gl", "scramble", "trail", "carousel"].map((f) => import(`${at}${f}.js`)));
+const $ = (s) => document.querySelector(s);
+const show = (id, file, options) => scene($(id), () => import(`${at}${file}.js`).then((m) => m.default(options)));
+const background = "#070707", color = "#f5f0ec", red = "#ff2e1f";
+show("#points", "particles", { background, color, accent: red, side: 1.7 });
+show("#fluid", "fluid");
+show("#ripple", "ripple");
+show("#dots", "halftone", { background, color: red, shine: color });
+show("#smoke", "fluid", { background, color: red });
+document.querySelectorAll(".fx-scramble").forEach((el) => scramble(el));
+document.querySelectorAll("#tiles span").forEach((el, i) => { el.className = "fx-cover"; el.style.setProperty("--col", i); });
+carousel($(".fx-ring"));
+trail($(".fx-trail"));
+</script>
+</html>

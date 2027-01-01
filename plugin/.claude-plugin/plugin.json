@@ -1,0 +1,9 @@
+{
+  "name": "no-beige",
+  "version": "1.0.0",
+  "description": "Websites that don't look like everyone else's: design rules and ready motion code.",
+  "author": { "name": "Kumar Manas", "url": "https://github.com/ItzYourHacker" },
+  "repository": "https://github.com/ItzYourHacker/no-beige",
+  "license": "MIT",
+  "keywords": ["ui-design", "web-design", "animation", "webgl", "framer-motion", "gsap", "scroll-effects", "agent-skills"]
+}
