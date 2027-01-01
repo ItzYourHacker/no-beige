@@ -5,7 +5,7 @@
 <title>no-beige demo: every effect on one page</title>
 <meta name="description" content="Every motion effect in the no-beige skill, running from the same files the skill copies into your project.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="../plugin/skills/no-beige/effects/fx.css">
+<link rel="stylesheet" href="../effects/fx.css">
 <style>
 @font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 :root { --bg: #070707; --ink: #f5f0ec; --soft: #aba4a0; --line: #2b2827; --fx-accent: #ff2e1f; --fx-on-accent: #000; color-scheme: dark; --fx-scramble-color: var(--ink); }
@@ -134,7 +134,7 @@ header .wrap { display: flex; justify-content: space-between; align-items: cente
 </main>
 
 <script type="module">
-const at = "../plugin/skills/no-beige/effects/";
+const at = "../effects/";
 const [{ scene }, { scramble }, { trail }, { carousel }] = await Promise.all(["gl", "scramble", "trail", "carousel"].map((f) => import(`${at}${f}.js`)));
 const $ = (s) => document.querySelector(s);
 const show = (id, file, options) => scene($(id), () => import(`${at}${file}.js`).then((m) => m.default(options)));

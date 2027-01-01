@@ -8,10 +8,10 @@ Include what happens, how to reproduce it, and which agent you used.
 
 ## What is in this repo
 
-- `plugin/skills/no-beige` holds the rules, two reference pages, the effect files and `tools/measure.js`. Installing the skill copies only this folder. It has no hooks, network calls or dependencies.
+- `plugin/skills/no-beige` holds the rules, two reference pages, and the effects and page check as code blocks in Markdown. Installing the skill copies only this folder. It has no hooks, network calls or dependencies.
 - The effect files run in the visitor's browser after your agent copies them into your site. They load nothing from other sites and store nothing.
-- `tools/measure.js` runs in the page your agent is looking at. It reads styles and text, changes nothing and sends nothing.
-- `demo/` and `scripts/check.mjs` are for visitors and contributors. They are not installed.
+- The page check, `effects/measure.js`, runs in the page your agent is looking at. It reads styles and text, changes nothing and sends nothing.
+- `demo/`, `effects/` and `scripts/` are for visitors and contributors. They are not installed.
 
 ## Worth reporting
 

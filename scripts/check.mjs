@@ -2,6 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
+import { pages } from './build.mjs'
 
 const root = path.join(import.meta.dirname, '..')
 const skill = 'plugin/skills/no-beige'
@@ -18,18 +19,26 @@ for (const file of ['plugin/.claude-plugin/plugin.json', '.claude-plugin/marketp
 }
 
 // Every file and class the skill names must exist.
-const css = read(`${skill}/effects/fx.css`)
+const css = read('effects/fx.css')
 for (const [, file] of text.matchAll(/`(?:effects\/)?([a-z]+\.(?:js|css))`/g)) {
-  if (!['effects', 'tools'].some((dir) => fs.existsSync(path.join(root, skill, dir, file)))) problems.push(`SKILL.md: no effect file ${file}`)
+  if (!fs.existsSync(path.join(root, 'effects', file))) problems.push(`SKILL.md: no effect file ${file}`)
 }
 for (const [, name] of text.matchAll(/`(\.fx-[a-z-]+)`/g)) {
   if (!css.includes(name)) problems.push(`SKILL.md: ${name} is not in fx.css`)
 }
-for (const file of fs.readdirSync(path.join(root, skill, 'effects')).filter((name) => name.endsWith('.js'))) {
-  execFileSync(process.execPath, ['--check', '--experimental-default-type=module', path.join(root, skill, 'effects', file)])
+for (const file of fs.readdirSync(path.join(root, 'effects')).filter((name) => name.endsWith('.js'))) {
+  execFileSync(process.execPath, ['--check', '--experimental-default-type=module', path.join(root, 'effects', file)])
 }
 
-execFileSync(process.execPath, ['--check', path.join(root, skill, 'tools/measure.js')])
+
+// The plugin directory takes Markdown, JSON, a license and images only, and the code pages must match effects/.
+for (const entry of fs.readdirSync(path.join(root, 'plugin'), { recursive: true, withFileTypes: true })) {
+  if (entry.isFile() && !/\.(md|json|png)$|^LICENSE$/.test(entry.name)) problems.push(`plugin: ${entry.name} is not allowed in the directory`)
+}
+for (const { file, text: page } of pages) {
+  const name = path.relative(root, file).replaceAll('\\', '/')
+  if (!fs.existsSync(file) || read(name) !== page) problems.push(`${name}: run node scripts/build.mjs`)
+}
 
 const docs = ['README.md', `${skill}/SKILL.md`, `${skill}/references/design.md`, `${skill}/references/libraries.md`]
 for (const file of docs) {

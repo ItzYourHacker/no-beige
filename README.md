@@ -54,7 +54,7 @@ My own portfolio, [manas.page](https://manas.page). The skill didn't make this p
 |---|---|---|
 | Scroll 3D, fluid, ripple, halftone | Text scramble, image trail, 3D carousel | Mask reveal, hover preview, line draw, cover lift, sliding menu key, reading progress, page cross-fade |
 
-- No 3D library and no build step. Your agent copies the files it needs into your project.
+- No 3D library and no build step. Your agent adds the files it needs into your project.
 - Each WebGL scene starts after the page has loaded, pauses when it's off screen, and drops to a still version on slow devices.
 - With reduced motion, the scenes and scroll effects stay off.
 - Examples for React, Next.js, Motion (Framer Motion), GSAP and Lenis are included.
@@ -115,8 +115,9 @@ It can also load by itself when you say a page looks bland, or ask for animation
 | [SKILL.md](plugin/skills/no-beige/SKILL.md) | The steps and the rules |
 | [references/design.md](plugin/skills/no-beige/references/design.md) | Layout, type, colour, states, dashboards |
 | [references/libraries.md](plugin/skills/no-beige/references/libraries.md) | React, Motion, GSAP and Lenis |
-| [effects/](plugin/skills/no-beige/effects) | The effect files |
-| [tools/measure.js](plugin/skills/no-beige/tools/measure.js) | Measures the open page |
+| [effects/](plugin/skills/no-beige/effects) | The effects and the page check, as code blocks |
+
+The same code as plain files is in [effects/](effects).
 
 ## FAQ
 
@@ -133,7 +134,7 @@ No. It keeps your logo, brand colours and text unless you ask.
 Use one per task. Their rules disagree.
 
 **Can I use the effects without an agent?**
-Yes. Copy the files. The comment at the top of each one shows how.
+Yes. Copy the files from [effects/](effects). The comment at the top of each one shows how.
 
 ## Contributing
 

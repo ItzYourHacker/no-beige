@@ -29,7 +29,7 @@ If they gave a link, picture or site they like, open it and match what makes it 
 ## 2. Look first
 
 - Read the page, its styles, its framework and what is installed. Open it in a browser if a tool is ready.
-- Run [tools/measure.js](tools/measure.js) in the page through the browser tool, at 375 px and at desktop width. It returns sideways scroll, low contrast, tiny text, long lines, small targets and hidden text. Keep the result for the end.
+- Run the code block from [effects/measure.md](effects/measure.md) in the page through the browser tool, at 375 px and at desktop width. It returns sideways scroll, low contrast, tiny text, long lines, small targets and hidden text. Keep the result for the end.
 - Keep what works: the words, links, routes, form fields, the logo and the brand colours. Changing a brand colour or a claim needs the user's yes.
 - Write one sentence before you start, and hold to it: **who it is for, what they must do, and the one thing they should remember.** Example: "Weekend paddlers, who should email to order, and remember that each boat is made from visible strips of cedar."
 
@@ -66,9 +66,9 @@ One signature effect at most, and up to three quiet ones. None is fine, and usua
 | Sliding menu key | Desktop menu | `.fx-menu` | no |
 | Rise, reveal, press, progress, page cross-fade | Quiet support | `.fx-rise` `.fx-reveal` `.fx-press` `.fx-progress` `@view-transition` | no |
 
-The files are in `effects/`, and the `.fx-*` classes in `effects/fx.css`. Use them instead of writing a shader or scroll effect from memory.
+Each file is a code block in the page with the same name: `particles.js` is in [effects/particles.md](effects/particles.md), and the `.fx-*` classes are in [effects/fx.md](effects/fx.md). Use them instead of writing a shader or scroll effect from memory.
 
-1. Copy whole files into the project with a shell command; don't retype them. From `fx.css`, take the blocks you use, with their keyframes and the variables at the top.
+1. Save the code blocks you need in the project under their own file names, without changing them. From `fx.css`, take the blocks you use, with their keyframes and the variables at the top.
 2. Read the comment at the top of each copied file. It shows the markup and the options.
 3. Set the brand colours through the options and `--fx-accent`. For scroll 3D and halftone, write your own shapes for this subject. The examples only show how.
 4. Connect it:
@@ -106,7 +106,7 @@ For React, Next.js, Motion, GSAP or Lenis, read [references/libraries.md](refere
 
 1. Open it at 375 px and at desktop width. Look at the top, the middle and the end. Move the pointer, scroll, press Tab through it.
 2. Turn on reduced motion and look again.
-3. Run `measure.js` again and compare. Nothing it lists may be worse than before.
+3. Measure again and compare. Nothing it lists may be worse than before.
 4. Ask: with the logo covered, could this be any other company's page? If yes, the bold choice is missing or too weak. Fix that one thing.
 
 If you see the still version of a scene, find out why before changing code. Headless browsers often have no graphics chip, and then the scene stays off on purpose.

@@ -17,7 +17,7 @@ Design rules live in `references/design.md`, library examples in `references/lib
 
 ## Add or change an effect
 
-It must be your own code, and:
+Edit the files in `effects/`, then run `node scripts/build.mjs` to write them into the skill. An effect must be your own code, and:
 
 - work without a library,
 - have a still version, and stay off with reduced motion,
