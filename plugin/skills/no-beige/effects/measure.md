@@ -40,7 +40,7 @@ Run this block in the page with a browser tool. It changes nothing.
     }
     return layers.reverse().reduce((under, layer) => over(layer, under), [255, 255, 255]);
   };
-  const name = (el) => `${el.tagName.toLowerCase()} "${(el.innerText || el.getAttribute("aria-label") || "").trim().slice(0, 40)}"`;
+  const name = (el) => el.tagName.toLowerCase() + ' "' + (el.innerText || el.getAttribute("aria-label") || "").trim().slice(0, 40) + '"';
   const shown = (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden" && !el.closest("[aria-hidden=true]");
 
   const sizes = {};
@@ -51,7 +51,8 @@ Run this block in the page with a browser tool. It changes nothing.
     if (!words || !shown(el) || el.closest("script, style, noscript, svg")) continue;
     const style = getComputedStyle(el);
     const size = parseFloat(style.fontSize);
-    sizes[`${Math.round(size)}px`] = (sizes[`${Math.round(size)}px`] ?? 0) + 1;
+    const px = Math.round(size) + "px";
+    sizes[px] = (sizes[px] ?? 0) + 1;
     fonts.add(style.fontFamily.split(",")[0].replace(/"/g, ""));
     let solid = 1;
     for (let node = el; node; node = node.parentElement) solid *= +getComputedStyle(node).opacity;
@@ -59,16 +60,16 @@ Run this block in the page with a browser tool. It changes nothing.
       hiddenText.push(name(el));
       continue;
     }
-    if (size < 12) tinyText.push(`${name(el)} ${size}px`);
+    if (size < 12) tinyText.push(name(el) + " " + size + "px");
     const box = el.getBoundingClientRect();
-    if (words.length > 120 && box.width / (size * 0.5) > 90) longLines.push(`${name(el)} about ${Math.round(box.width / (size * 0.5))} characters`);
+    if (words.length > 120 && box.width / (size * 0.5) > 90) longLines.push(name(el) + " about " + Math.round(box.width / (size * 0.5)) + " characters");
     const back = behind(el);
     if (!back) overPictures.push(name(el));
     else {
       const ink = rgba(style.color);
       const got = ratio(over([ink[0], ink[1], ink[2], ink[3] * solid], back), back);
       const big = size >= 24 || (size >= 18.66 && +style.fontWeight >= 700);
-      if (got < (big ? 3 : 4.5)) lowContrast.push(`${name(el)} ${got.toFixed(1)}:1`);
+      if (got < (big ? 3 : 4.5)) lowContrast.push(name(el) + " " + got.toFixed(1) + ":1");
     }
   }
   const smallTargets = [...document.querySelectorAll("a, button, input, select, textarea, [role=button]")]

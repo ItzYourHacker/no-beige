@@ -8,33 +8,33 @@ const W = 160;
 const H = 90;
 const head = `#version 300 es
 precision highp float;
-in vec2 v; out vec4 o; uniform sampler2D a, b; const vec2 px = vec2(${1 / W}, ${1 / H});
+in vec2 v; out vec4 o; uniform sampler2D a, b; const vec2 px = vec2(` + (1 / W) + ", " + (1 / H) + `);
 `;
 
-const ADVECT = `${head}uniform float dt, keep;
+const ADVECT = head + `uniform float dt, keep;
 void main() { o = texture(a, v - dt * texture(b, v).xy * px) * keep; }`;
-const SPLAT = `${head}uniform vec2 at; uniform vec3 add; uniform float size;
+const SPLAT = head + `uniform vec2 at; uniform vec3 add; uniform float size;
 void main() { vec2 d = (v - at) / px; o = texture(a, v) + vec4(add, 0.) * exp(-dot(d, d) / size); }`;
-const DIVERGE = `${head}
+const DIVERGE = head + `
 void main() {
   float l = texture(a, v - vec2(px.x, 0.)).x, r = texture(a, v + vec2(px.x, 0.)).x;
   float d = texture(a, v - vec2(0., px.y)).y, u = texture(a, v + vec2(0., px.y)).y;
   o = vec4(.5 * (r - l + u - d));
 }`;
-const PRESSURE = `${head}
+const PRESSURE = head + `
 void main() {
   float s = texture(a, v - vec2(px.x, 0.)).x + texture(a, v + vec2(px.x, 0.)).x
     + texture(a, v - vec2(0., px.y)).x + texture(a, v + vec2(0., px.y)).x;
   o = vec4((s - texture(b, v).x) * .25);
 }`;
-const PROJECT = `${head}
+const PROJECT = head + `
 void main() {
   vec2 g = vec2(texture(b, v + vec2(px.x, 0.)).x - texture(b, v - vec2(px.x, 0.)).x,
     texture(b, v + vec2(0., px.y)).x - texture(b, v - vec2(0., px.y)).x);
   o = vec4(texture(a, v).xy - .5 * g, 0., 1.);
 }`;
 // a: smoke, b: speed, c: picture.
-const SHOW = `${head}uniform sampler2D c; uniform vec3 color, background; uniform vec2 cover; uniform float picture, warp;
+const SHOW = head + `uniform sampler2D c; uniform vec3 color, background; uniform vec2 cover; uniform float picture, warp;
 void main() {
   float smoke = min(texture(a, v).x, 1.);
   vec3 under = background;

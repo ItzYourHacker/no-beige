@@ -20,7 +20,7 @@ precision highp float;
 in vec2 v; out vec4 o; uniform vec2 turn;
 float bar(vec2 p, float x, float top) { p.x -= x; p.y -= clamp(p.y, -.72, top); return length(p); }
 float arch(vec2 p, float x) { p -= vec2(x, .22); return p.y > 0. ? abs(length(p) - .42) : 9.; }
-float map(vec3 p) { ${body} }
+float map(vec3 p) { ` + body + ` }
 mat2 rot(float a) { return mat2(cos(a), sin(a), -sin(a), cos(a)); }
 void main() {
   vec2 p = (v * 2. - 1.) * 1.35;

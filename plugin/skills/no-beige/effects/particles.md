@@ -46,13 +46,13 @@ out vec4 tint;
 const float TAU = 6.2831853;
 float hash(float n) { return fract(sin(n * 91.345) * 47453.53); }
 vec4 shape(int i) {
-${list.map((body, i) => `  if (i == ${i}) {${body}\n  }`).join("\n")}
+` + list.map((body, i) => "  if (i == " + i + ") {" + body + "\n  }").join("\n") + `
   return vec4(0.);
 }
 void main() {
   int i = int(at);
   float k = smoothstep(.1 + .3 * r.z, .55 + .3 * r.z, fract(at));
-  vec4 q = mix(shape(i), shape(min(i + 1, ${list.length - 1})), k);
+  vec4 q = mix(shape(i), shape(min(i + 1, ` + (list.length - 1) + `)), k);
   vec3 p = q.xyz + sin(k * 3.1416) * (r.wxy - .5) * 1.4;
   float ay = look.x * .3 + .18 * sin(t * .13), ax = look.y * -.18 + .05;
   p.xz = mat2(cos(ay), sin(ay), -sin(ay), cos(ay)) * p.xz;

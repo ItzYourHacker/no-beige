@@ -37,7 +37,7 @@ for (const entry of fs.readdirSync(path.join(root, 'plugin'), { recursive: true,
   // The directory refuses a plugin with an icon when its text names an image file.
   if (/\.md$/.test(entry.name) && /\.(png|jpe?g|gif|webp|ico|svg|avif|woff2?)\b/i.test(fs.readFileSync(path.join(entry.parentPath, entry.name), 'utf8'))) problems.push(`plugin: ${entry.name} names an image or font file`)
   // Words the directory's text check refuses, even where they are harmless.
-  const refused = /\b(install\w*|download\w*|npm|npx|yarn|pnpm|curl|wget|package\.json|terminal|hooks?|CLAUDE\.md|AGENTS\.md)\b|\.mcp|\.env\b|&#\d/i.exec(/\.(md|json)$/.test(entry.name) ? fs.readFileSync(path.join(entry.parentPath, entry.name), 'utf8') : '')
+  const refused = /\b(install\w*|download\w*|npm|npx|yarn|pnpm|curl|wget|package\.json|terminal|hooks?|CLAUDE\.md|AGENTS\.md|run with)\b|\$\{|@[a-z]+\/[a-z]|`[\w/-]+` \d+\.\d|from "[a-z@]|import\("[a-z@]|\.mcp|\.env\b|&#\d/i.exec(/\.(md|json)$/.test(entry.name) ? fs.readFileSync(path.join(entry.parentPath, entry.name), 'utf8') : '')
   if (refused) problems.push(`plugin: ${entry.name} contains "${refused[0]}"`)
 }
 for (const { file, text: page } of pages) {

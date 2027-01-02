@@ -1,6 +1,6 @@
 # React, Motion, GSAP and Lenis
 
-Check which version the project uses first. These examples were run with the versions named in each heading.
+Use a library only when the project already has it or the user asked for it. Check which version the project has before you copy an example.
 
 - [React and Next.js wrapper](#react-and-nextjs-wrapper)
 - [Motion](#motion)
@@ -9,16 +9,15 @@ Check which version the project uses first. These examples were run with the ver
 
 ## React and Next.js wrapper
 
-Keep the effect files as they are, for example in `lib/fx/`. The children are the still version.
+Keep the effect files together in one folder, here `fx`, next to this component. The children are the still version. `useEffect`, `useRef` and the `ReactNode` type come from React.
 
 ```tsx
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
-import { scene } from "@/lib/fx/gl.js";
+import { scene } from "./fx/gl.js";
 
 const load = () =>
-  import("@/lib/fx/particles.js").then((m) => m.default({ accent: "#e4572e", background: "#14110f" }));
+  import("./fx/particles.js").then((m) => m.default({ accent: "#e4572e", background: "#14110f" }));
 
 export default function HeroScene({ children }: { children: ReactNode }) {
   const host = useRef<HTMLDivElement>(null);
@@ -42,7 +41,7 @@ useEffect(() => carousel(ring.current!), []);
 
 ## Motion
 
-Formerly Framer Motion. Run with `motion` 15.1.0. Import from `motion/react`; older projects have `framer-motion` with the same names.
+Formerly Framer Motion, and the names below are the same in both. Import them the way the project already does.
 
 Wrap the app once, so transforms stop for people who ask for less motion:
 
@@ -93,7 +92,7 @@ return <div ref={ref}><motion.img style={{ y: still ? 0 : y }} /></div>;
 
 ## GSAP
 
-Run with `gsap` 3.15.1 and `@gsap/react` 2.1.2. Use it for pinned sections and long timelines.
+Use it for pinned sections and long timelines. `useGSAP` comes from its React package.
 
 **Pinned sideways section.** It is a normal row that wraps on phones and with reduced motion:
 
@@ -128,12 +127,11 @@ useGSAP(
 
 ## Lenis
 
-Run with `lenis` 1.3.32. Smooth scrolling changes how the whole page feels, so add it only when asked or when a scroll scene looks rough with a mouse wheel. Touch keeps its own scrolling, and reduced motion never loads it:
+Smooth scrolling changes how the whole page feels, so add it only when asked or when a scroll scene looks rough with a mouse wheel. Touch keeps its own scrolling, and reduced motion never starts it:
 
 ```ts
 const allowed = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 if (allowed.matches) {
-  const { default: Lenis } = await import("lenis");
   const lenis = new Lenis({ autoRaf: true, anchors: true });
   allowed.addEventListener("change", () => lenis.destroy(), { once: true });
 }
